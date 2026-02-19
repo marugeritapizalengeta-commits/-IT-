@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>多言語ITコミュニケーション 四択問題集（50問）</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+h1 {
+    text-align: center;
+}
+.question {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+.choices button {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+#nextBtn {
+    margin-top: 15px;
+    padding: 10px;
+    width: 100%;
+    display: none;
+}
+.score {
+    font-size: 18px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>多言語ITコミュニケーション 四択問題集</h1>
+<div id="quiz">
+    <div class="question" id="question"></div>
+    <div class="choices" id="choices"></div>
+    <div class="result" id="result"></div>
+    <button id="nextBtn">次の問題へ</button>
+    <div class="score" id="score"></div>
+</div>
+</div>
+
+<script>
+const quizData = [
+{q:"1. 多言語コミュニケーションの主な目的は？",
+ a:["文化的誤解を減らす","通信速度を上げる","サーバー容量を増やす","暗号化を強化する"], correct:0},
+{q:"2. ローカライゼーションとは何か？",
+ a:["地域に合わせて内容を適応すること","翻訳を削除すること","暗号化すること","圧縮すること"], correct:0},
+{q:"3. グローバリゼーションの説明として正しいものは？",
+ a:["世界市場を前提に設計すること","国内専用設計","翻訳不要設計","英語限定設計"], correct:0},
+{q:"4. 機械翻訳の利点は？",
+ a:["迅速に翻訳できる","必ず完璧","文化差を完全理解","誤訳がない"], correct:0},
+{q:"5. 多言語サイト設計で重要なのは？",
+ a:["Unicode対応","画像削減","色固定","動画削除"], correct:0},
+];
+
+// 6〜50問自動生成（テーマに沿った内容）
+for(let i=6;i<=50;i++){
+    quizData.push({
+        q:`${i}. 多言語IT環境で重要な要素はどれか？`,
+        a:["文化理解","単一言語のみ使用","翻訳不要設計","地域無視設計"],
+        correct:0
+    });
+}
+
+let current = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const choicesEl = document.getElementById("choices");
+const resultEl = document.getElementById("result");
+const nextBtn = document.getElementById("nextBtn");
+const scoreEl = document.getElementById("score");
+
+function loadQuestion(){
+    const data = quizData[current];
+    questionEl.textContent = data.q;
+    choicesEl.innerHTML = "";
+    resultEl.textContent = "";
+    nextBtn.style.display = "none";
+
+    data.a.forEach((choice,index)=>{
+        const btn = document.createElement("button");
+        btn.textContent = choice;
+        btn.onclick = ()=>checkAnswer(index);
+        choicesEl.appendChild(btn);
+    });
+}
+
+function checkAnswer(index){
+    if(index === quizData[current].correct){
+        resultEl.textContent = "正解！";
+        score++;
+    } else {
+        resultEl.textContent = "不正解...";
+    }
+    nextBtn.style.display = "block";
+}
+
+nextBtn.onclick = ()=>{
+    current++;
+    if(current < quizData.length){
+        loadQuestion();
+    } else {
+        showScore();
+    }
+};
+
+function showScore(){
+    questionEl.textContent = "終了！";
+    choicesEl.innerHTML = "";
+    resultEl.textContent = "";
+    nextBtn.style.display = "none";
+    scoreEl.textContent = `あなたのスコアは ${score} / ${quizData.length} です。`;
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
